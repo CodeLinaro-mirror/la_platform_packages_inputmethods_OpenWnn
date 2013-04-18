@@ -827,7 +827,7 @@ public class DefaultSoftKeyboard implements InputViewManager, KeyboardView.OnKey
     private void playSoundAndVibration() {
         /* key click sound & vibration */
         if (mVibrator != null) {
-            try { mVibrator.vibrate(5); } catch (Exception ex) { }
+            try { mVibrator.vibrate(mWnn.mVibrateDuration); } catch (Exception ex) { }
         }
         if (mSound != null) {
             try { mSound.seekTo(0); mSound.start(); } catch (Exception ex) { }
