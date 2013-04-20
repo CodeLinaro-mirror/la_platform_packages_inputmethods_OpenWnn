@@ -111,10 +111,12 @@
     <string name="user_dictionary_over_max_text_size_message">单词过长。</string>
     <string name="user_dictionary_creating_wordlist">生成中</string>
     <string name="user_dictionary_init">用户词典初始化</string>
- 
+
       <string name="button_candidate_select">选择</string>
       <string name="button_candidate_delete">删除</string>
 
+    <string name="cand_tab_symbol_txt">符号</string>
+    <string name="cand_tab_emoticon_txt">表情</string>
     <string name="ti_input_mode_full_hirakana_title_txt">平假名-汉字</string>
     <string name="ti_input_mode_full_katakana_title_txt">全角片假名</string>
     <string name="ti_input_mode_half_katakana_title_txt">半角片假名</string>
