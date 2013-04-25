@@ -494,34 +494,33 @@ public class OpenWnnEngineJAJP implements WnnEngine {
         int ret = -1;
         if (word.partOfSpeech.right == 0) {
             word.partOfSpeech = mDictionaryJP.getPOS(WnnDictionary.POS_TYPE_MEISI);
-        }
-
-        WnnDictionary dict = mDictionaryJP;
-        if (word instanceof WnnSentence) {
-            Iterator<WnnClause> clauses = ((WnnSentence)word).elements.iterator();
-            while (clauses.hasNext()) {
-                WnnWord wd = clauses.next();
-                if (mPreviousWord != null) {
-                    ret = dict.learnWord(wd, mPreviousWord);
-                } else {
-                    ret = dict.learnWord(wd);
+            WnnDictionary dict = mDictionaryJP;
+            if (word instanceof WnnSentence) {
+                Iterator<WnnClause> clauses = ((WnnSentence)word).elements.iterator();
+                while (clauses.hasNext()) {
+                    WnnWord wd = clauses.next();
+                    ret = setDictLearnWord(wd);
+                    mPreviousWord = wd;
+                    if (ret != 0) {
+                        break;
+                    }
                 }
-                mPreviousWord = wd;
-                if (ret != 0) {
-                    break;
-                }
-            }
-        } else {
-            if (mPreviousWord != null) {
-                ret = dict.learnWord(word, mPreviousWord);
             } else {
-                ret = dict.learnWord(word);
+                setDictLearnWord(word);
+                mPreviousWord = word;
+                mClauseConverter.setDictionary(dict);
             }
-            mPreviousWord = word;
-            mClauseConverter.setDictionary(dict);
         }
 
         return (ret == 0);
+    }
+
+    private int setDictLearnWord(WnnWord word) {
+        if (null != mPreviousWord) {
+            return mDictionaryJP.learnWord(word, mPreviousWord);
+        } else {
+            return mDictionaryJP.learnWord(word);
+        }
     }
 
     /** @see jp.co.omronsoft.openwnn.WnnEngine#addWord */
