@@ -1059,13 +1059,17 @@ public class OpenWnnDictionaryImpl implements WnnDictionary {
                 
                 /* learning the word */
                 ContentValues content = new ContentValues();
-
                 content.clear();
                 content.put( COLUMN_NAME_TYPE,                   TYPE_NAME_LEARN );
                 content.put( COLUMN_NAME_STROKE,                 word.stroke );
                 content.put( COLUMN_NAME_CANDIDATE,              word.candidate );
+				if(word.partOfSpeech == null){
+				content.put( COLUMN_NAME_POS_LEFT,               0 );
+                content.put( COLUMN_NAME_POS_RIGHT,              0 );
+					}else{
                 content.put( COLUMN_NAME_POS_LEFT,               word.partOfSpeech.left );
                 content.put( COLUMN_NAME_POS_RIGHT,              word.partOfSpeech.right );
+						}
                 if( previousWord != null ) {
                     content.put( COLUMN_NAME_PREVIOUS_STROKE,    previousWord.stroke );
                     content.put( COLUMN_NAME_PREVIOUS_CANDIDATE, previousWord.candidate );
