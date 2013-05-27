@@ -354,9 +354,13 @@ public class OpenWnnDictionaryImpl implements WnnDictionary {
     public void setInUseState( boolean flag ) {
         if( flag ) {
             if( mDbDic == null ) {
+				try{
                 mDbOpenHelper = new OpenWnnSQLiteOpenHelper(OpenWnn.getCurrentIme(), mDicFilePath);
                 mDbDic = mDbOpenHelper.getWritableDatabase();
-            }
+            }catch (Exception e) {
+				//do nothring
+			}
+				}
         } else {
             freeDatabase();
         }
