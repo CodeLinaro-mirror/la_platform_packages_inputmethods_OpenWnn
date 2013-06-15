@@ -102,7 +102,12 @@ public class WnnSentence extends WnnWord {
         this.candidate = prev.candidate + clause.candidate;
         this.stroke = prev.stroke + clause.stroke;
         this.frequency = prev.frequency + clause.frequency;
-        this.partOfSpeech = new WnnPOS(prev.partOfSpeech.left, clause.partOfSpeech.right);
+        // If the part of speech this word is null,
+        // we can't initialize WnnPOS.
+        if (prev.partOfSpeech != null) {
+            this.partOfSpeech = new WnnPOS(prev.partOfSpeech.left, clause.partOfSpeech.right);
+        }
+
         this.attribute = prev.attribute;
 
         this.elements = new ArrayList<WnnClause>();
