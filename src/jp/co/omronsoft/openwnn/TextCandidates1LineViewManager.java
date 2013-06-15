@@ -546,7 +546,7 @@ public class TextCandidates1LineViewManager extends CandidatesViewManager {
     private void playSoundAndVibration() {
         if (mVibrator != null) {
             try {
-                mVibrator.vibrate(5);
+                mVibrator.vibrate(mWnn.mVibrateDuration);
             } catch (Exception ex) {
                 Log.e("OpenWnn", "TextCandidates1LineViewManager::selectCandidate Vibrator " + ex.toString());
             }

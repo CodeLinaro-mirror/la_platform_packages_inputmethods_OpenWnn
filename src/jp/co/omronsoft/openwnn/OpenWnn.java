@@ -80,6 +80,9 @@ public class OpenWnn extends InputMethodService {
     /** KeyAction list */
     private List<KeyAction> KeyActionList = new ArrayList<KeyAction>();
 
+    /** for key press vibration duration, default duration is 20ms */
+    public static final int mVibrateDuration = 20;
+
     /**
      * Constructor
      */
