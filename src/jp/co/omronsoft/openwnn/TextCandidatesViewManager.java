@@ -1299,7 +1299,7 @@ public class TextCandidatesViewManager extends CandidatesViewManager implements 
     private void playSoundAndVibration() {
         if (mVibrator != null) {
             try {
-                mVibrator.vibrate(5);
+                mVibrator.vibrate(mWnn.mVibrateDuration);
             } catch (Exception ex) {
                 Log.e("OpenWnn", "TextCandidatesViewManager::selectCandidate Vibrator " + ex.toString());
             }
@@ -1325,7 +1325,7 @@ public class TextCandidatesViewManager extends CandidatesViewManager implements 
             if ((mViewType == CandidatesViewManager.VIEW_TYPE_NORMAL) && mCanReadMore) {
                 if (mVibrator != null) {
                     try {
-                        mVibrator.vibrate(5);
+                        mVibrator.vibrate(mWnn.mVibrateDuration);
                     } catch (Exception ex) {
                         Log.e("iwnn", "TextCandidatesViewManager::onFling Vibrator " + ex.toString());
                     }
@@ -1338,7 +1338,7 @@ public class TextCandidatesViewManager extends CandidatesViewManager implements 
             if (mViewBodyScroll.getScrollY() == 0) {
                 if (mVibrator != null) {
                     try {
-                        mVibrator.vibrate(5);
+                        mVibrator.vibrate(mWnn.mVibrateDuration);
                     } catch (Exception ex) {
                         Log.e("iwnn", "TextCandidatesViewManager::onFling Sound " + ex.toString());
                     }
