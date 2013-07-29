@@ -1,5 +1,9 @@
 /*
  * Copyright (C) 2008-2012  OMRON SOFTWARE Co., Ltd.
+ * Copyright (c) 2013, The Linux Foundation. All rights reserved.
+ *
+ * Not a Contribution. Apache license notifications and license are retained
+ * for attribution purposes only.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,6 +22,7 @@ package jp.co.omronsoft.openwnn;
 
 import android.os.Bundle;
 import android.preference.PreferenceActivity;
+import android.preference.PreferenceScreen;
 
 /**
  * The control panel preference class for Japanese IME.
@@ -25,6 +30,9 @@ import android.preference.PreferenceActivity;
  * @author Copyright (C) 2009 OMRON SOFTWARE CO., LTD.  All Rights Reserved.
  */
 public class OpenWnnControlPanelJAJP extends PreferenceActivity {
+
+    private PreferenceScreen mJpUserDictPref;
+    private PreferenceScreen mEnUserDictPref;
 
     /** @see android.preference.PreferenceActivity#onCreate */
     @Override public void onCreate(Bundle savedInstanceState) {
@@ -34,5 +42,36 @@ public class OpenWnnControlPanelJAJP extends PreferenceActivity {
         }
 
         addPreferencesFromResource(R.xml.openwnn_pref_ja);
+
+        mJpUserDictPref = (PreferenceScreen) findPreference(
+                "user_dictionary_edit_words_ja");
+        mEnUserDictPref = (PreferenceScreen) findPreference(
+                "user_dictionary_edit_words_en");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateUserDictEnableState();
+    }
+
+    private void updateUserDictEnableState() {
+        if (null != mJpUserDictPref) {
+            mJpUserDictPref.setEnabled(isUserDictEnable());
+        }
+        if (null != mEnUserDictPref) {
+            mEnUserDictPref.setEnabled(isUserDictEnable());
+        }
+    }
+    /**
+     * Check whether the user dictionary is available. When current IME isn't
+     * Japanese, OpenWnn.getCurrentIme() returns null. And under this condition,
+     * user dictionary isn't available because mConverterJAJP/mConverterEN will
+     * be null.
+     *
+     * @return true if user dictionary is available.
+     */
+    private boolean isUserDictEnable() {
+        return null != OpenWnn.getCurrentIme();
     }
 }
