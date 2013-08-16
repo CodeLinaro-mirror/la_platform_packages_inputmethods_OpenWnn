@@ -32,6 +32,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.TextView.OnEditorActionListener;
 
 /**
  * The abstract class for user dictionary's word editor.
@@ -130,6 +131,14 @@ public abstract class UserDictionaryToolsEdit extends Activity implements View.O
         mReadEditText.setSingleLine();
         mCandidateEditText.setSingleLine();
         
+        /* set OnEditorActionListener to enable focus manager by soft keyboard */
+        mCandidateEditText.setOnEditorActionListener(new OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView arg0, int arg1, KeyEvent arg2) {
+                return false;
+            }
+        });
+
         /* get the request and do it */
         Intent intent = getIntent();
         String action = intent.getAction();
