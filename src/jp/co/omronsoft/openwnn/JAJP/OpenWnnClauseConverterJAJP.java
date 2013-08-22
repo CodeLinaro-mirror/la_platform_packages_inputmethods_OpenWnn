@@ -401,7 +401,9 @@ public class OpenWnnClauseConverterJAJP {
 
         HashMap<String,ArrayList<WnnWord>> fzkPat = mFzkPatterns;
         ArrayList<WnnWord> fzks = fzkPat.get(input);
-        if (fzks != null) {
+        // If mDictionary is null, dictionary can't search word later,
+        // we must return.
+        if (fzks != null || mDictionary == null) {
             return fzks;
         }
 
@@ -463,8 +465,9 @@ public class OpenWnnClauseConverterJAJP {
         }
 
         ArrayList<WnnWord> words = (all)? mAllIndepWordBag.get(input) : mIndepWordBag.get(input);
-        
-        if (words == null) {
+
+        // If mDictionary is not null we can search word later.
+        if (words == null && mDictionary != null) {
             /* set dictionaries */
             WnnDictionary dict = mDictionary;
             dict.clearDictionary();
