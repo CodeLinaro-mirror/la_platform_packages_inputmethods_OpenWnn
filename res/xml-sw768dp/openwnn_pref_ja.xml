@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
  Copyright (C) 2008-2012  OMRON SOFTWARE Co., Ltd.
+ Copyright (C) 2013, The Linux Foundation. All rights reserved.
+
+ Not a Contribution. Apache license notifications and license are retained
+ for attribution purposes only.
 
  Licensed under the Apache License, Version 2.0 (the "License");
  you may not use this file except in compliance with the License.
@@ -61,7 +65,7 @@
   </PreferenceCategory>
  
   <PreferenceCategory android:title="@string/preference_dictionary_menu">
-    <PreferenceScreen android:key="user_dictionary_edit_words"
+    <PreferenceScreen android:key="user_dictionary_edit_words_ja"
                       android:title="@string/preference_dictionary_menu_ja"
                       android:summary="@string/preference_user_dictionary_edit_words_summary_ja"
                       android:persistent="false">
@@ -70,7 +74,7 @@
             android:targetClass="jp.co.omronsoft.openwnn.JAJP.UserDictionaryToolsListJAJP" />
     </PreferenceScreen>
  
-    <PreferenceScreen android:key="user_dictionary_edit_words"
+    <PreferenceScreen android:key="user_dictionary_edit_words_en"
                       android:title="@string/preference_dictionary_menu_en"
                       android:summary="@string/preference_user_dictionary_edit_words_summary_en"
                       android:persistent="false">
