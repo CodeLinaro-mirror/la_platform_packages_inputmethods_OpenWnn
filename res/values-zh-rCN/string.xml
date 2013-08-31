@@ -50,6 +50,9 @@
 
     <string name="preference_keyboard_skin_title">键盘自定义</string>
     <string name="preference_keyboard_skin_summary">切换到键盘自定义功能。</string>
+    <string name="preference_keyboard_android_default">标准</string>
+    <string name="preference_keyboard_simple">简易</string>
+    <string name="preference_keyboard_metal">混合</string>
 
     <string name="preference_conversion_menu_ja">日语用输入设定</string>
     <string name="preference_conversion_menu_en">英语用输入设定</string>
@@ -87,7 +90,7 @@
     <string name="preference_user_dictionary_clear_user_summary">清空用户词典的内容。</string>
 
     <!-- Dialog Messages -->
-    <string name="dialog_button_ok">OK</string>
+    <string name="dialog_button_ok">"确定"</string>
     <string name="dialog_button_cancel">取消</string>
     <string name="dialog_button_close">关闭</string>
 
@@ -115,6 +118,8 @@
       <string name="button_candidate_select">选择</string>
       <string name="button_candidate_delete">删除</string>
 
+    <string name="cand_tab_symbol_txt">符号</string>
+    <string name="cand_tab_emoticon_txt">表情</string>
     <string name="ti_input_mode_full_hirakana_title_txt">平假名-汉字</string>
     <string name="ti_input_mode_full_katakana_title_txt">全角片假名</string>
     <string name="ti_input_mode_half_katakana_title_txt">半角片假名</string>
