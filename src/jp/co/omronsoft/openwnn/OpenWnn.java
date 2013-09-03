@@ -80,6 +80,8 @@ public class OpenWnn extends InputMethodService {
     /** KeyAction list */
     private List<KeyAction> KeyActionList = new ArrayList<KeyAction>();
 
+    public int mVibrateDuration;
+
     /**
      * Constructor
      */
@@ -94,6 +96,8 @@ public class OpenWnn extends InputMethodService {
     @Override public void onCreate() {
         updateXLargeMode();
         super.onCreate();
+
+        mVibrateDuration = this.getResources().getInteger(R.integer.key_press_vibration_duration);
 
         SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(this);
 
