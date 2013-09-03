@@ -493,7 +493,7 @@ public class OpenWnnEngineJAJP implements WnnEngine {
     public boolean learn(WnnWord word) {
         int ret = -1;
         // The part of speech this word may null, we need judge it null or not.
-        if (word.partOfSpeech != null && word.partOfSpeech.right == 0) {
+        if (word != null && word.partOfSpeech != null && word.partOfSpeech.right == 0) {
             word.partOfSpeech = mDictionaryJP.getPOS(WnnDictionary.POS_TYPE_MEISI);
         }
 
