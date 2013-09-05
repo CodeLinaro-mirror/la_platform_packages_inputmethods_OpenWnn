@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2008-2012  OMRON SOFTWARE Co., Ltd.
+ * Copyright (c) 2013, The Linux Foundation. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -546,7 +547,7 @@ public class TextCandidates1LineViewManager extends CandidatesViewManager {
     private void playSoundAndVibration() {
         if (mVibrator != null) {
             try {
-                mVibrator.vibrate(5);
+                mVibrator.vibrate(mWnn.mVibrateDuration);
             } catch (Exception ex) {
                 Log.e("OpenWnn", "TextCandidates1LineViewManager::selectCandidate Vibrator " + ex.toString());
             }

@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2008-2012  OMRON SOFTWARE Co., Ltd.
+ * Copyright (c) 2013, The Linux Foundation. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -827,7 +828,7 @@ public class DefaultSoftKeyboard implements InputViewManager, KeyboardView.OnKey
     private void playSoundAndVibration() {
         /* key click sound & vibration */
         if (mVibrator != null) {
-            try { mVibrator.vibrate(5); } catch (Exception ex) { }
+            try { mVibrator.vibrate(mWnn.mVibrateDuration); } catch (Exception ex) { }
         }
         if (mSound != null) {
             try { mSound.seekTo(0); mSound.start(); } catch (Exception ex) { }
