@@ -1062,15 +1062,23 @@ public class OpenWnnDictionaryImpl implements WnnDictionary {
 
                 content.clear();
                 content.put( COLUMN_NAME_TYPE,                   TYPE_NAME_LEARN );
-                content.put( COLUMN_NAME_STROKE,                 word.stroke );
-                content.put( COLUMN_NAME_CANDIDATE,              word.candidate );
-                content.put( COLUMN_NAME_POS_LEFT,               word.partOfSpeech.left );
-                content.put( COLUMN_NAME_POS_RIGHT,              word.partOfSpeech.right );
+                if( word != null ) {
+                    content.put( COLUMN_NAME_STROKE,                 word.stroke );
+                    content.put( COLUMN_NAME_CANDIDATE,              word.candidate );
+                    if ( word.partOfSpeech != null ) {
+                        content.put( COLUMN_NAME_POS_LEFT,               word.partOfSpeech.left );
+                        content.put( COLUMN_NAME_POS_RIGHT,              word.partOfSpeech.right );
+                    }
+                }
                 if( previousWord != null ) {
                     content.put( COLUMN_NAME_PREVIOUS_STROKE,    previousWord.stroke );
                     content.put( COLUMN_NAME_PREVIOUS_CANDIDATE, previousWord.candidate );
-                    content.put( COLUMN_NAME_PREVIOUS_POS_LEFT,  previousWord.partOfSpeech.left );
-                    content.put( COLUMN_NAME_PREVIOUS_POS_RIGHT, previousWord.partOfSpeech.right );
+                    if ( previousWord.partOfSpeech != null ) {
+                        content.put( COLUMN_NAME_PREVIOUS_POS_LEFT,
+                                     previousWord.partOfSpeech.left );
+                        content.put( COLUMN_NAME_PREVIOUS_POS_RIGHT,
+                                     previousWord.partOfSpeech.right );
+                    }
                 }
 
                 mDbDic.beginTransaction();
