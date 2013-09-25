@@ -2574,7 +2574,7 @@ public class OpenWnnJAJP extends OpenWnn {
      */
     private void commitSpaceJustOne() {
         CharSequence seq = mInputConnection.getTextBeforeCursor(1, 0);
-        if (seq.charAt(0) != ' ') {
+        if (seq.length() > 0 && seq.charAt(0) != ' ') {
             commitText(" ");
         }
     }
@@ -2995,10 +2995,13 @@ public class OpenWnnJAJP extends OpenWnn {
 
         int composingLength = mComposingText.toString(mTargetLayer).length();
         CharSequence seq = mInputConnection.getTextBeforeCursor(mPrevCommitText.length() + composingLength, 0);
-        seq = seq.subSequence(0, seq.length() - composingLength);
-        if (!seq.equals(mPrevCommitText.toString())) {
-            mPrevCommitCount = 0;
-            clearCommitInfo();
+        // The seq may be null.
+        if (seq != null) {
+            seq = seq.subSequence(0, seq.length() - composingLength);
+            if (!seq.equals(mPrevCommitText.toString())) {
+                mPrevCommitCount = 0;
+                clearCommitInfo();
+            }
         }
     }
 
