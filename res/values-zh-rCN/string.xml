@@ -87,7 +87,7 @@
     <string name="preference_user_dictionary_clear_user_summary">清空用户词典的内容。</string>
 
     <!-- Dialog Messages -->
-    <string name="dialog_button_ok">OK</string>
+    <string name="dialog_button_ok">确定</string>
     <string name="dialog_button_cancel">取消</string>
     <string name="dialog_button_close">关闭</string>
 
@@ -124,6 +124,10 @@
     <string name="ti_input_mode_half_number_title_txt">半角数字</string>
 
     <string name="ti_long_press_dialog_input_mode_txt">输入模式</string>
+
+    <string name="preference_keyboard_android_default">标准</string>
+    <string name="preference_keyboard_simple">简单</string>
+    <string name="preference_keyboard_metal">金属</string>
 
 </resources>
 
