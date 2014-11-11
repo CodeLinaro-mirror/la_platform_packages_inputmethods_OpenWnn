@@ -82,7 +82,7 @@ public class OpenWnnEngineEN implements WnnEngine {
         		writableDictionaryName);
         if (!mDictionary.isActive()) {
         	mDictionary = new OpenWnnDictionaryImpl(
-        			"/system/lib/libWnnEngDic.so",
+                    "libWnnEngDic.so",
         			writableDictionaryName);
         }
         mDictionary.clearDictionary( );
