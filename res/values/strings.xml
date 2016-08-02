@@ -121,7 +121,7 @@
     <string name="user_dictionary_words_duplication_message">Already registered.</string>
     <string name="user_dictionary_over_max_text_size_message">Length of the string exceeds the limit.</string>
     <string name="user_dictionary_creating_wordlist">Loading</string>
-    <string name="user_dictionary_init">Initialize?</string>
+    <string name="user_dictionary_init">Initialize</string>
     <string name="user_dictionary_prev_button">　≪　</string>
     <string name="user_dictionary_next_button">　≫　</string>
 
