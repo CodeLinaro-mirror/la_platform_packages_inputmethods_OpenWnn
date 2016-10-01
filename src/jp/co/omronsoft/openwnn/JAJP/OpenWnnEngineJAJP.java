@@ -16,6 +16,7 @@
 
 package jp.co.omronsoft.openwnn.JAJP;
 
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -138,9 +139,15 @@ public class OpenWnnEngineJAJP implements WnnEngine {
                 "/data/data/jp.co.omronsoft.openwnn/lib/libWnnJpnDic.so",
                 writableDictionaryName );
         if (!mDictionaryJP.isActive()) {
-            mDictionaryJP = new OpenWnnDictionaryImpl(
-                    "/system/lib/libWnnJpnDic.so",
-                    writableDictionaryName );
+            if (getSystemProperty("ro.product.cpu.abilist64", "").length() > 0) {
+                mDictionaryJP = new OpenWnnDictionaryImpl(
+                        "/system/lib64/libWnnJpnDic.so",
+                        writableDictionaryName );
+            } else {
+                mDictionaryJP = new OpenWnnDictionaryImpl(
+                        "/system/lib/libWnnJpnDic.so",
+                        writableDictionaryName );
+            }
         }
 
         /* clear dictionary settings */
@@ -157,6 +164,17 @@ public class OpenWnnEngineJAJP implements WnnEngine {
         mKanaConverter = new KanaConverter();
     }
 
+    private String getSystemProperty(String key, String defaultValue) {
+        String value = defaultValue;
+        try {
+            Class<?> clazz= Class.forName("android.os.SystemProperties");
+            Method get = clazz.getMethod("get", String.class, String.class);
+            value = (String)(get.invoke(clazz, key, ""));
+        } catch (Exception e) {
+            /* do nothing if an error occurs */
+        }
+        return value;
+    }
     /**
      * Set dictionary for prediction.
      * 
