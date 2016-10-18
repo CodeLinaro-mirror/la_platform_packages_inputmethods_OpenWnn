@@ -16,6 +16,7 @@
 
 package jp.co.omronsoft.openwnn.EN;
 
+import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.ArrayList;
 
@@ -77,13 +78,19 @@ public class OpenWnnEngineEN implements WnnEngine {
         mSearchKey = null;
         mOutputNum = 0;
 
-        mDictionary = new OpenWnnDictionaryImpl( 
-        		"/data/data/jp.co.omronsoft.openwnn/lib/libWnnEngDic.so",
-        		writableDictionaryName);
+        mDictionary = new OpenWnnDictionaryImpl(
+                "/data/data/jp.co.omronsoft.openwnn/lib/libWnnEngDic.so",
+                writableDictionaryName);
         if (!mDictionary.isActive()) {
-        	mDictionary = new OpenWnnDictionaryImpl(
-        			"/system/lib/libWnnEngDic.so",
-        			writableDictionaryName);
+            if (getSystemProperty("ro.product.cpu.abilist64", "").length() > 0) {
+                mDictionary = new OpenWnnDictionaryImpl(
+                        "/system/lib64/libWnnEngDic.so",
+                        writableDictionaryName );
+            } else {
+                mDictionary = new OpenWnnDictionaryImpl(
+                        "/system/lib/libWnnEngDic.so",
+                        writableDictionaryName );
+            }
         }
         mDictionary.clearDictionary( );
         
@@ -98,6 +105,17 @@ public class OpenWnnEngineEN implements WnnEngine {
         mDictionary.setInUseState( false );
     }
 
+    private String getSystemProperty(String key, String defaultValue) {
+        String value = defaultValue;
+        try {
+            Class<?> clazz= Class.forName("android.os.SystemProperties");
+            Method get = clazz.getMethod("get", String.class, String.class);
+            value = (String)(get.invoke(clazz, key, ""));
+        } catch (Exception e) {
+            /* do nothing if an error occurs */
+        }
+        return value;
+    }
     /**
      * Get a candidate.
      *
